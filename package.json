@@ -1,0 +1,18 @@
+{
+  "dependencies": {
+    "@future-agi/omega-core": "1.7.0",
+    "@future-agi/omega-memory": "1.7.0",
+    "@future-agi/omega-sdk": "1.7.0"
+  },
+  "engines": {
+    "node": ">=22.18"
+  },
+  "name": "nightledger",
+  "private": true,
+  "scripts": {
+    "omega-smoke": "../bin/node-gemini omega-smoke.mjs",
+    "test": "node --test test/*.test.mjs"
+  },
+  "type": "module",
+  "version": "0.1.0"
+}
