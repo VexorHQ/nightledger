@@ -11,6 +11,8 @@
   "private": true,
   "scripts": {
     "omega-smoke": "../bin/node-gemini omega-smoke.mjs",
+    "nightledger": "node src/cli.mjs",
+    "plug-test": "node src/cli.mjs plug-test --run demo --speed 39000",
     "test": "node --test test/*.test.mjs"
   },
   "type": "module",

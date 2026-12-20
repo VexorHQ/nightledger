@@ -24,10 +24,10 @@ arithmetic, dedup, posting and totals are deterministic services using integer
 minor units. The LLM Investigator only explains exceptions from cited
 evidence; a claim without a valid event citation stays `needs_review`.
 
-## Status: F1-F5 built and locally tested (15/15)
+## Status: F1-F5 + runner + dashboard built and locally tested (20/20)
 
-Not yet proven: the real 6-hour overnight run, the SonarQube quality gate,
-and the dashboard. Claims below cover local tests only.
+Not yet proven: the real 6-hour overnight run and the SonarQube quality
+gate. Claims below cover local tests only.
 
 - **F1 Stream:** Deterministic synthetic feed (seed 42) with planted anomalies.
 - **F2 Reconciliation:** Deterministic matching, integer minor units, idempotent.
@@ -35,8 +35,17 @@ and the dashboard. Claims below cover local tests only.
   only from cited events. Auditor gate rejects claims without source citations.
 - **F4 Recovery:** Crash-safe via atomic checkpoints (tmp + rename) and single-transaction
   updates (marker + effect + checkpoint). Survives "pull-the-plug" mid-run.
-- **F5 Close Packet:** Morning dashboard (Markdown) and Evidence CSV. Independent
+- **F5 Close Packet:** Morning report (Markdown), Evidence CSV, packet JSON,
+  and a static morning-close dashboard (`dashboard.html`, verdict first,
+  evidence drawer per exception, simulation label permanent). Independent
   recomputation for verification.
+- **Runner + watchdog:** `src/runner.mjs` runs the shift in waves across the
+  observation window with heartbeat, atomic checkpoint, planned
+  pull-the-plug, and resume that preserves the original wall-clock start.
+  A watchdog cron resumes bounded chunks (`scripts/watchdog.sh`), so a VM
+  replacement mid-shift loses nothing but a heartbeat. Closing phase:
+  Investigator (one model call per exception, capped) plus one Omega
+  two-agent crew check (Investigator → Auditor).
 
 ## Rules
 
@@ -52,9 +61,19 @@ and the dashboard. Claims below cover local tests only.
 
 ```sh
 npm install --ignore-scripts
-npm test          # node:test, no network, no API key needed
+npm test              # node:test, no network, no API key needed
+npm run plug-test     # accelerated shift: crash mid-run, resume, totals hold
+node src/cli.mjs seed
+node src/cli.mjs run --run night-1            # honest wall-clock shift
+node src/cli.mjs status --run night-1
+node src/cli.mjs verify --run night-1
 npm run omega-smoke   # needs GOOGLE_API_KEY in env
 ```
+
+Overnight run: a watchdog cron invokes `scripts/watchdog.sh` every
+15 minutes; each invocation resumes one bounded chunk from the checkpoint
+in `runs/<run-id>/`. The run log (`run-log.jsonl`) is timestamped
+wall-clock from first start to morning close.
 
 Node >= 22.18.
 

@@ -1,7 +1,11 @@
 // src/reconcile.mjs
 // F2 — deterministic reconciliation
 
-export function reconcile(store, events, { runId }) {
+export function reconcile(
+  store,
+  events,
+  { runId, finalize = true, seqOffset = 0, allFeedEvents = events } = {},
+) {
   const baseDate = new Date("2026-12-20T00:00:00Z");
 
   // Sort events by arrival order
@@ -17,7 +21,7 @@ export function reconcile(store, events, { runId }) {
   // Ingest events and process one by one in transactions
   for (let i = 0; i < sortedEvents.length; i++) {
     const event = sortedEvents[i];
-    const arrivalSeq = i + 1;
+    const arrivalSeq = seqOffset + i + 1;
 
     const tx = store.prepare("BEGIN TRANSACTION");
     const commit = store.prepare("COMMIT");
@@ -50,7 +54,7 @@ export function reconcile(store, events, { runId }) {
         );
 
       // 2. Process rules
-      processEvent(store, event, { runId, now, baseDate, allFeedEvents: events });
+      processEvent(store, event, { runId, now, baseDate, allFeedEvents });
 
       // 3. Update checkpoint
       store
@@ -66,8 +70,9 @@ export function reconcile(store, events, { runId }) {
     }
   }
 
-  // Final check for unpaid orders
-  processUnpaidOrders(store, now);
+  // Final check for unpaid orders. Skipped during incremental waves so an
+  // order whose payment simply has not arrived yet is not flagged early.
+  if (finalize) processUnpaidOrders(store, now);
 
   return computeSummary(store);
 }
