@@ -62,9 +62,22 @@ export function openStore(path) {
       run_id TEXT PRIMARY KEY,
       started_at TEXT,
       heartbeat_at TEXT,
+      recoveries_json TEXT,
       verdict TEXT
     );
   `);
 
   return db;
+}
+
+export function updateHeartbeat(store, runId) {
+  const now = new Date().toISOString();
+  store.prepare("UPDATE runs SET heartbeat_at = ? WHERE run_id = ?").run(now, runId);
+}
+
+export function recordRecovery(store, runId, error) {
+  const run = store.prepare("SELECT recoveries_json FROM runs WHERE run_id = ?").get(runId);
+  const recoveries = run?.recoveries_json ? JSON.parse(run.recoveries_json) : [];
+  recoveries.push({ at: new Date().toISOString(), error: error?.message || String(error) });
+  store.prepare("UPDATE runs SET recoveries_json = ? WHERE run_id = ?").run(JSON.stringify(recoveries), runId);
 }

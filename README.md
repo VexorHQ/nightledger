@@ -24,23 +24,21 @@ arithmetic, dedup, posting and totals are deterministic services using integer
 minor units. The LLM Investigator only explains exceptions from cited
 evidence; a claim without a valid event citation stays `needs_review`.
 
-## What works today (F1 + F2)
+## Status: F1-F5 built and locally tested (15/15)
 
-- `src/feed.mjs` — deterministic synthetic event stream (orders, payments,
-  fees, partial refunds) spread over a 390-minute window, with planted
-  anomalies: duplicate refund delivery (different event id, same business id),
-  fee mismatch, payment without order, over-refund, unpaid order, late fee.
-- `src/store.mjs` — SQLite (`node:sqlite`, WAL, synchronous FULL): immutable
-  events, append-only ledger, exceptions with citations, checkpoints, runs.
-- `src/reconcile.mjs` — deterministic reconciliation. Each event's ingestion,
-  ledger/exception effects and checkpoint commit in **one transaction**.
-  Re-running the same feed is idempotent: exactly one posting per financial
-  business id.
-- `src/gemini-provider.mjs` — Omega `ModelProvider` for Gemini.
-- `omega-smoke.mjs` — unattended two-agent Omega workflow (Investigator →
-  Auditor) proof.
+Not yet proven: the real 6-hour overnight run, the SonarQube quality gate,
+and the dashboard. Claims below cover local tests only.
 
-### Rules
+- **F1 Stream:** Deterministic synthetic feed (seed 42) with planted anomalies.
+- **F2 Reconciliation:** Deterministic matching, integer minor units, idempotent.
+- **F3 Investigation:** Evidence-bound exception investigation. LLM explains
+  only from cited events. Auditor gate rejects claims without source citations.
+- **F4 Recovery:** Crash-safe via atomic checkpoints (tmp + rename) and single-transaction
+  updates (marker + effect + checkpoint). Survives "pull-the-plug" mid-run.
+- **F5 Close Packet:** Morning dashboard (Markdown) and Evidence CSV. Independent
+  recomputation for verification.
+
+## Rules
 
 - Fee rule: 2.9% of the payment, rounded to the nearest minor unit. Actual
   fee is posted; any difference becomes a `fee_mismatch` exception.
@@ -63,8 +61,8 @@ Node >= 22.18.
 ## Tools used
 
 Tirion (built the code), Omega `@future-agi/omega-*` 1.7.0 (agent runtime),
-Gemini `gemini-3-flash-preview`, Node.js built-in SQLite + test runner,
-SonarQube Cloud (quality gate on main). Design discussion assisted by
+Gemini `gemini-3-flash-preview`, Node.js built-in SQLite + test runner.
+SonarQube Cloud quality gate: planned, not yet run. Design discussion assisted by
 JarvisAI; PRDs in `docs/`.
 
 ## License
