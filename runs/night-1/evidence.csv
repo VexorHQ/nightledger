@@ -1,0 +1,7 @@
+exception_id,kind,business_id,amount_minor,status,eventId
+1,payment_without_order,pay_4,7777,needs_review,evt_pay_4
+2,fee_mismatch,fee_3,55,needs_review,evt_fee_3
+3,duplicate_delivery,ref_1,0,needs_review,evt_ref_1_b
+4,over_refund,ref_3,1000,needs_review,evt_ref_3
+5,late_arrival,fee_2,0,open,evt_fee_2
+6,unpaid_order,ord_4,12000,needs_review,evt_ord_4

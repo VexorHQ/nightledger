@@ -24,10 +24,25 @@ arithmetic, dedup, posting and totals are deterministic services using integer
 minor units. The LLM Investigator only explains exceptions from cited
 evidence; a claim without a valid event citation stays `needs_review`.
 
-## Status: F1-F5 + runner + dashboard built and locally tested (20/20)
+## Status: overnight run completed (night-1)
 
-Not yet proven: the real 6-hour overnight run and the SonarQube quality
-gate. Claims below cover local tests only.
+- Tests: 20/20 (`npm test`, mock, no network).
+- Real unattended run `night-1`: 2026-12-21 18:57 WIB to 2026-12-22
+  01:28 WIB (6 h 31 min wall-clock, 390-minute simulated feed window).
+  Evidence in [`runs/night-1/`](runs/night-1/): `run-log.jsonl`
+  (699 timestamped lines), `MORNING-REPORT.md`, `packet.json`,
+  `evidence.csv`, `dashboard.html`.
+- Totals verified by independent recomputation: gross 39999, fees 1215,
+  refunds 5000, **net 33784** minor units.
+- Planned pull-the-plug at minute 180: process stopped, resumed from
+  checkpoint, original wall-clock start preserved, totals unchanged.
+- Honest weaknesses: 5 exceptions stayed `needs_review` (the model
+  provider returned no structured investigation record), 1 open
+  `late_arrival`, and the closing Omega crew check is recorded
+  `failed` (2/2 steps) in the run log. Nothing was retried or edited
+  to hide this.
+- SonarQube Cloud: https://sonarcloud.io/project/overview?id=VexorHQ_nightledger
+  (0 bugs, 0 vulnerabilities, 0 code smells at last analysis).
 
 - **F1 Stream:** Deterministic synthetic feed (seed 42) with planted anomalies.
 - **F2 Reconciliation:** Deterministic matching, integer minor units, idempotent.
@@ -81,7 +96,8 @@ Node >= 22.18.
 
 Tirion (built the code), Omega `@future-agi/omega-*` 1.7.0 (agent runtime),
 Gemini `gemini-3-flash-preview`, Node.js built-in SQLite + test runner.
-SonarQube Cloud quality gate: planned, not yet run. Design discussion assisted by
+SonarQube Cloud: https://sonarcloud.io/project/overview?id=VexorHQ_nightledger
+Design discussion assisted by
 JarvisAI; PRDs in `docs/`.
 
 ## License

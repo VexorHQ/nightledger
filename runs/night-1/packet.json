@@ -1,0 +1,119 @@
+{
+  "totals": {
+    "grossPaymentsMinor": 39999,
+    "feesMinor": 1215,
+    "refundsMinor": 5000,
+    "netMinor": 33784
+  },
+  "exceptions": [
+    {
+      "id": 1,
+      "kind": "payment_without_order",
+      "business_id": "pay_4",
+      "amount_minor": 7777,
+      "status": "needs_review",
+      "detail": "Payment pay_4 for unknown order ord_missing | Investigation failed: Provider did not return a structured investigation record",
+      "citations_json": "[\"evt_pay_4\"]",
+      "created_at": "2026-12-21T12:55:54.716Z",
+      "citations": [
+        "evt_pay_4"
+      ]
+    },
+    {
+      "id": 2,
+      "kind": "fee_mismatch",
+      "business_id": "fee_3",
+      "amount_minor": 55,
+      "status": "needs_review",
+      "detail": "Actual fee 200 != expected 145 | Investigation failed: Provider did not return a structured investigation record",
+      "citations_json": "[\"evt_fee_3\"]",
+      "created_at": "2026-12-21T13:19:02.318Z",
+      "citations": [
+        "evt_fee_3"
+      ]
+    },
+    {
+      "id": 3,
+      "kind": "duplicate_delivery",
+      "business_id": "ref_1",
+      "amount_minor": 0,
+      "status": "needs_review",
+      "detail": "Duplicate delivery for refund ref_1 | Investigation failed: Provider did not return a structured investigation record",
+      "citations_json": "[\"evt_ref_1_b\"]",
+      "created_at": "2026-12-21T13:46:31.012Z",
+      "citations": [
+        "evt_ref_1_b"
+      ]
+    },
+    {
+      "id": 4,
+      "kind": "over_refund",
+      "business_id": "ref_3",
+      "amount_minor": 1000,
+      "status": "needs_review",
+      "detail": "Refund 26000 exceeds payment remaining 25000 | Investigation failed: Provider did not return a structured investigation record",
+      "citations_json": "[\"evt_ref_3\"]",
+      "created_at": "2026-12-21T16:03:46.459Z",
+      "citations": [
+        "evt_ref_3"
+      ]
+    },
+    {
+      "id": 5,
+      "kind": "late_arrival",
+      "business_id": "fee_2",
+      "amount_minor": 0,
+      "status": "open",
+      "detail": "The fee event 'evt_fee_2' for business ID 'fee_2' arrived approximately 370 minutes after the recorded business time (2026-12-20T01:05:00.000Z). The system flagged this as a late arrival exception because it exceeded the expected processing window. The delay originates from the 'synthetic-provider' upstream system.",
+      "citations_json": "[\"evt_fee_2\"]",
+      "created_at": "2026-12-21T18:08:08.988Z",
+      "citations": [
+        "evt_fee_2"
+      ]
+    },
+    {
+      "id": 6,
+      "kind": "unpaid_order",
+      "business_id": "ord_4",
+      "amount_minor": 12000,
+      "status": "needs_review",
+      "detail": "Order ord_4 has no payment | Investigation failed: Provider did not return a structured investigation record",
+      "citations_json": "[\"evt_ord_4\"]",
+      "created_at": "2026-12-21T18:28:09.022Z",
+      "citations": [
+        "evt_ord_4"
+      ]
+    }
+  ],
+  "runHistory": {
+    "runId": "night-1",
+    "startedAt": "2026-12-21T11:57:47.262Z",
+    "heartbeatAt": "2026-12-21T18:28:09.003Z",
+    "recoveries": [
+      {
+        "at": "2026-12-21T14:57:53.882Z",
+        "error": "planned pull-the-plug (simulated crash)"
+      }
+    ]
+  },
+  "omegaCrew": {
+    "status": "failed",
+    "workflowId": "nightledger-crew",
+    "supersteps": 2,
+    "checkpoints": 2,
+    "steps": [
+      {
+        "nodeId": "input",
+        "status": "succeeded",
+        "output": "{\"exceptions\":[{\"kind\":\"payment_without_order\",\"business_id\":\"pay_4\",\"amount_minor\":7777,\"status\":\"needs_review\",\"citations\":[\"evt_pay_4\"]},{\"kind\":\"fee_mismatch\",\"business_id\":\"fee_3\",\"amount_minor\":55,\"status\":\"needs_review\",\"citations\":[\"evt_fee_3\"]},{\"kind\":\"duplicate_delivery\",\"business_id\":\"ref_1\",\"amount_minor\":0,\"status\":\"needs_review\",\"citations\":[\"evt_ref_1_b\"]},{\"kind\":\"over_refund\",\"business_id\":\"ref_3\",\"amount_minor\":1000,\"status\":\"needs_review\",\"citations\":[\"evt_ref_3\"]},{\"kind\":\"l"
+      },
+      {
+        "nodeId": "investigate",
+        "status": "failed",
+        "output": null
+      }
+    ]
+  },
+  "verified": true,
+  "simulation": "Simulated feed — synthetic merchant data. Scheduled arrival is a simulation; no real money moved."
+}

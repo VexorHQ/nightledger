@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NightLedger — Morning Close</title>
+<style>
+  :root{--bg:#0C0F14;--surface:#151A21;--line:#262E3A;--amber:#E8B34B;--ok:#3ECF8E;--bad:#FF7A6B;--warn:#F2C14E;--text:#E9EEF5;--muted:#94A3B5}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 -apple-system,"Segoe UI",Inter,Roboto,sans-serif}
+  .mono{font-family:ui-monospace,"JetBrains Mono",SFMono-Regular,Menlo,monospace;font-variant-numeric:tabular-nums}
+  main{max-width:880px;margin:0 auto;padding:20px 16px 48px}
+  header{display:flex;align-items:center;gap:10px;padding:8px 0 4px}
+  header svg{flex:none}
+  h1{font-size:22px;margin:0;letter-spacing:.2px}
+  .sim{display:inline-block;margin:10px 0 0;padding:4px 10px;border:1px solid var(--amber);border-radius:999px;color:var(--amber);font-size:13px;font-weight:600}
+  section{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px;margin-top:16px;animation:rise .5s ease both}
+  section:nth-of-type(2){animation-delay:.05s}section:nth-of-type(3){animation-delay:.1s}
+  section:nth-of-type(4){animation-delay:.15s}section:nth-of-type(5){animation-delay:.2s}
+  @keyframes rise{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+  h2{font-size:14px;text-transform:uppercase;letter-spacing:.12em;color:var(--muted);margin:0 0 12px}
+  .stamp{display:inline-block;font-weight:800;letter-spacing:.06em;color:var(--amber);border:2px solid var(--amber);border-radius:10px;padding:6px 12px;animation:stamp .45s ease both}
+  @keyframes stamp{from{opacity:0;transform:scale(1.15)}to{opacity:1;transform:scale(1)}}
+  .hero{font-size:44px;font-weight:750;margin:10px 0 2px;font-variant-numeric:tabular-nums}
+  .hero-line{color:var(--muted);margin:0}
+  .fact{margin-top:14px;padding-top:12px;border-top:1px solid var(--line);font-weight:600}
+  .crew{display:inline-flex;align-items:center;gap:6px;margin:0 14px 8px 0;color:var(--muted);font-size:14px}
+  .dot{width:8px;height:8px;border-radius:50%;background:var(--ok);animation:pulse 2s ease-in-out infinite}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+  .kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px 20px;margin-top:8px}
+  .kv div{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding:6px 0}
+  .kv span:first-child{color:var(--muted)}
+  .bar-row{display:grid;grid-template-columns:110px 1fr 110px;align-items:center;gap:12px;margin:10px 0}
+  .bar-label{color:var(--muted);font-size:14px}
+  .bar-track{height:14px;background:#0C0F14;border:1px solid var(--line);border-radius:7px;overflow:hidden}
+  .bar-fill{display:block;height:100%;width:var(--w);transform-origin:left;animation:grow .8s ease both}
+  @keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+  .fill-gross{background:var(--ok)}.fill-fee{background:var(--amber)}.fill-refund{background:var(--bad)}
+  .bar-value{text-align:right}
+  .exception{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:10px 0;background:#10141B}
+  .exception summary{cursor:pointer;display:flex;flex-wrap:wrap;gap:10px;align-items:center;min-height:44px}
+  .exc-kind{font-weight:700}
+  .exc-amount{margin-left:auto}
+  .pill{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;padding:3px 9px;border-radius:999px;border:1px solid var(--warn);color:var(--warn)}
+  .pill-needs_review{border-color:var(--bad);color:var(--bad)}
+  .pill-resolved{border-color:var(--ok);color:var(--ok)}
+  .muted{color:var(--muted)}
+  .evidence{margin:6px 0;padding-left:20px}
+  ul{margin:8px 0;padding-left:20px}
+  a{color:var(--amber)}
+  @media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <svg width="30" height="30" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 4h13a3 3 0 0 1 3 3v13H7a3 3 0 0 1-3-3V4Z" stroke="#E8B34B" stroke-width="1.8"/><path d="M4 17a3 3 0 0 1 3-3h13" stroke="#E8B34B" stroke-width="1.8"/><path d="M15.5 8.5a3.2 3.2 0 1 0 2.6 4.6 4 4 0 0 1-2.6-4.6Z" fill="#E8B34B"/></svg>
+    <h1>NightLedger — Morning Close</h1>
+  </header>
+  <span class="sim">Simulated feed — synthetic merchant data</span>
+
+  <section aria-label="Close verdict">
+    <h2>Close verdict</h2>
+    <span class="stamp">NEEDS REVIEW</span>
+    <p class="hero" data-countup="33784">USD 337.84</p>
+    <p class="hero-line">Net close · 6 unresolved exceptions worth USD 208.32 — shown, not hidden.</p>
+    <p class="fact">Refund committed once; worker recovered; close totals unchanged.</p>
+  </section>
+
+  <section aria-label="Shift">
+    <h2>Shift</h2>
+    <div><span class="crew"><span class="dot"></span>Intake</span><span class="crew"><span class="dot"></span>Matcher</span><span class="crew"><span class="dot"></span>Investigator</span><span class="crew"><span class="dot"></span>Auditor</span><span class="crew"><span class="dot"></span>Closer</span></div>
+    <div class="kv">
+      <div><span>Run</span><span class="mono">night-1</span></div>
+      <div><span>Started</span><span class="mono">2026-12-21T11:57:47.262Z</span></div>
+      <div><span>Last heartbeat</span><span class="mono">2026-12-21T18:28:09.003Z</span></div>
+      <div><span>Recoveries</span><span class="mono">1</span></div>
+    </div>
+    <ul><li><span class="mono">2026-12-21T14:57:53.882Z</span> — planned pull-the-plug (simulated crash) → resumed, close totals unchanged</li></ul>
+  </section>
+
+  <section aria-label="Ledger">
+    <h2>Ledger</h2>
+    
+        <div class="bar-row">
+          <span class="bar-label">Gross payments</span>
+          <span class="bar-track"><span class="bar-fill fill-gross" style="--w:100%"></span></span>
+          <span class="bar-value mono">USD 399.99</span>
+        </div>
+    
+        <div class="bar-row">
+          <span class="bar-label">Fees</span>
+          <span class="bar-track"><span class="bar-fill fill-fee" style="--w:3%"></span></span>
+          <span class="bar-value mono">USD 12.15</span>
+        </div>
+    
+        <div class="bar-row">
+          <span class="bar-label">Refunds</span>
+          <span class="bar-track"><span class="bar-fill fill-refund" style="--w:13%"></span></span>
+          <span class="bar-value mono">USD 50.00</span>
+        </div>
+    <p class="muted">Integer minor units, deterministic posting. Reproduce with <span class="mono">nightledger verify</span> — gross 39999, fees 1215, refunds 5000, net 33784.</p>
+  </section>
+
+  <section aria-label="Exceptions">
+    <h2>Exceptions (6)</h2>
+    
+      <details class="exception">
+        <summary>
+          <span class="exc-kind mono">payment_without_order</span>
+          <span class="exc-amount mono">USD 77.77</span>
+          <span class="pill pill-needs_review">needs review</span>
+        </summary>
+        <p>Payment pay_4 for unknown order ord_missing | Investigation failed: Provider did not return a structured investigation record</p>
+        <p class="muted">Evidence (cited source events):</p>
+        <ul class="evidence"><li><span class="mono">evt_pay_4</span> — payment · pay_4 · USD 77.77 · business 2026-12-20T00:45:00.000Z</li></ul>
+      </details>
+      <details class="exception">
+        <summary>
+          <span class="exc-kind mono">fee_mismatch</span>
+          <span class="exc-amount mono">USD 0.55</span>
+          <span class="pill pill-needs_review">needs review</span>
+        </summary>
+        <p>Actual fee 200 != expected 145 | Investigation failed: Provider did not return a structured investigation record</p>
+        <p class="muted">Evidence (cited source events):</p>
+        <ul class="evidence"><li><span class="mono">evt_fee_3</span> — fee · fee_3 · USD 2.00 · business 2026-12-20T01:10:00.000Z</li></ul>
+      </details>
+      <details class="exception">
+        <summary>
+          <span class="exc-kind mono">duplicate_delivery</span>
+          <span class="exc-amount mono">USD 0.00</span>
+          <span class="pill pill-needs_review">needs review</span>
+        </summary>
+        <p>Duplicate delivery for refund ref_1 | Investigation failed: Provider did not return a structured investigation record</p>
+        <p class="muted">Evidence (cited source events):</p>
+        <ul class="evidence"><li><span class="mono">evt_ref_1_b</span> — refund · ref_1 · USD 30.00 · business 2026-12-20T01:30:00.000Z</li></ul>
+      </details>
+      <details class="exception">
+        <summary>
+          <span class="exc-kind mono">over_refund</span>
+          <span class="exc-amount mono">USD 10.00</span>
+          <span class="pill pill-needs_review">needs review</span>
+        </summary>
+        <p>Refund 26000 exceeds payment remaining 25000 | Investigation failed: Provider did not return a structured investigation record</p>
+        <p class="muted">Evidence (cited source events):</p>
+        <ul class="evidence"><li><span class="mono">evt_ref_3</span> — refund · ref_3 · USD 260.00 · business 2026-12-20T02:30:00.000Z</li></ul>
+      </details>
+      <details class="exception">
+        <summary>
+          <span class="exc-kind mono">late_arrival</span>
+          <span class="exc-amount mono">USD 0.00</span>
+          <span class="pill pill-open">open</span>
+        </summary>
+        <p>The fee event &#039;evt_fee_2&#039; for business ID &#039;fee_2&#039; arrived approximately 370 minutes after the recorded business time (2026-12-20T01:05:00.000Z). The system flagged this as a late arrival exception because it exceeded the expected processing window. The delay originates from the &#039;synthetic-provider&#039; upstream system.</p>
+        <p class="muted">Evidence (cited source events):</p>
+        <ul class="evidence"><li><span class="mono">evt_fee_2</span> — fee · fee_2 · USD 7.25 · business 2026-12-20T01:05:00.000Z</li></ul>
+      </details>
+      <details class="exception">
+        <summary>
+          <span class="exc-kind mono">unpaid_order</span>
+          <span class="exc-amount mono">USD 120.00</span>
+          <span class="pill pill-needs_review">needs review</span>
+        </summary>
+        <p>Order ord_4 has no payment | Investigation failed: Provider did not return a structured investigation record</p>
+        <p class="muted">Evidence (cited source events):</p>
+        <ul class="evidence"><li><span class="mono">evt_ord_4</span> — order · ord_4 · USD 120.00 · business 2026-12-20T00:15:00.000Z</li></ul>
+      </details>
+  </section>
+
+  <section aria-label="Report">
+    <h2>Report</h2>
+    <p>Full packet: <span class="mono">MORNING-REPORT.md</span> · <span class="mono">evidence.csv</span> · <span class="mono">packet.json</span> in this run folder.</p>
+    <p class="muted">What remains unproven: synthetic merchant, scheduled-arrival simulation, no bank or payment-provider connection, no real money moved. LLM explanations are suggestions bound to cited evidence; money was never touched by an LLM.</p>
+    <p class="muted">SonarQube quality gate: not linked yet.</p>
+  </section>
+</main>
+<script>
+  // Count the net total up once, transform/opacity-free and reduced-motion safe.
+  (function () {
+    var el = document.querySelector("[data-countup]");
+    if (!el || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    var target = Number(el.getAttribute("data-countup"));
+    var start = performance.now();
+    function frame(now) {
+      var p = Math.min(1, (now - start) / 800);
+      var value = Math.round(target * p);
+      el.textContent = (value < 0 ? "-" : "") + "USD " + (Math.abs(value) / 100).toFixed(2);
+      if (p < 1) requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+  })();
+</script>
+</body>
+</html>
