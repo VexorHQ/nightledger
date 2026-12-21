@@ -42,7 +42,7 @@ evidence; a claim without a valid event citation stays `needs_review`.
   `failed` (2/2 steps) in the run log. Nothing was retried or edited
   to hide this.
 - SonarQube Cloud: https://sonarcloud.io/project/overview?id=VexorHQ_nightledger
-  (0 bugs, 0 vulnerabilities, 0 code smells at last analysis).
+  (quality gate PASSING on main, 0 bugs/vulnerabilities/code smells).
 
 - **F1 Stream:** Deterministic synthetic feed (seed 42) with planted anomalies.
 - **F2 Reconciliation:** Deterministic matching, integer minor units, idempotent.
